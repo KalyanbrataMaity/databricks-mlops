@@ -1,0 +1,38 @@
+# This pyproject.toml file is basically the manifest for the project, when using modern python packaging (and uv, pip or poetry).
+[project]
+
+# the package name, this is how it will be installed if you build and distribute it
+name = "mlops-databricks" 
+
+# a short explanation of your project
+description = "MLOps project with Databricks + VS Code + uv" 
+readme = "README.md"
+
+# enforces the python version (here >=3.12, < 3.13). It ensures only Python 3.12x is allowed here.
+requires-python = ">=3.12, <3.13"
+
+# core runtime dependencies - package always installed when someone installs this project
+dependencies = [
+    "mlflow==3.1.1",
+    "numpy==1.26.4",
+    "pandas==2.3.0",
+    "scikit-learn==1.7.0"
+]
+
+# This means the version number (project.version) will be determined dynamically (not hardcoded here)
+dynamic = ['version']
+
+# These are extras - dependencies you can install optionally
+# dev -> packages needed for local development
+# ci -> dependencies for CI/CD pipelines. Here only pre-commit is needed.
+# Install with uv sync --extra dev, uv sync --extra ci
+[project.optional-dependencies]
+dev = [
+    "databricks-connect>=16.3, <17",
+    "ipykernel>=6.29.5, <7",
+    "pip>=25.0.1, <26",
+    "pre-commit>=4.1.0, <5"
+]
+
+ci = ["pre-commit>=4.1.0, <5"]
+
